@@ -1,0 +1,130 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>BlueBank</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <main class="dashboard">
+
+    <section class="welcome">
+      <p class="eyebrow">YOUR DIGITAL BANK</p>
+
+      <h1>Welcome back, Luis</h1>
+
+      <p>Here is your financial overview.</p>
+    </section>
+
+    <section class="balance-card">
+
+      <div class="balance-header">
+        <span>Total available balance</span>
+
+        <button
+          type="button"
+          class="visibility-button"
+          [attr.aria-pressed]="isBalanceHidden()"
+          (click)="toggleBalance()"
+        >
+          {{ isBalanceHidden() ? 'Show' : 'Hide' }}
+        </button>
+      </div>
+
+      @if (isBalanceHidden()) {
+        <h2>••••••••</h2>
+      } @else {
+        <h2>
+          {{ totalBalanceCents() / 100 | currency: 'USD' }}
+        </h2>
+      }
+
+      <span class="balance-footer">
+        Across {{ accounts().length }} accounts
+      </span>
+
+    </section>
+
+    <section class="accounts-section">
+
+      <h2>My Accounts</h2>
+
+      <div class="accounts-grid">
+
+        @for (account of accounts(); track account.id) {
+
+          <article class="account-card">
+
+            <p>{{ account.name }}</p>
+
+            @if (isBalanceHidden()) {
+              <strong>••••••</strong>
+            } @else {
+              <strong>
+                {{ account.balanceCents / 100 | currency: 'USD'}}
+              </strong>
+            }
+
+
+            <span>•••• {{ account.accountNumber }}</span>
+
+          </article>
+        }
+
+      </div>
+
+    </section>
+
+    <section class="transactions-section">
+
+      <h2>Recent transactions</h2>
+
+      <div class="transactions-list">
+
+        @for (transaction of transactions(); track transaction.id) {
+
+          <article class="transaction">
+
+            <div
+              class="transaction-icon"
+              [class.credit]="transaction.type === 'credit'"
+            >
+              {{ transaction.type === 'credit' ? '↓' : '↑' }}
+            </div>
+
+            <div class="transaction-info">
+              <strong>{{ transaction.description }}</strong>
+
+              <span>
+                {{ transaction.createdAt | date:'MMM d, yyyy' }}
+                · {{ transaction.category }}
+              </span>
+            </div>
+
+            <strong
+              class="transaction-amount"
+              [class.positive]="transaction.type === 'credit'"
+            >
+            {{ transaction.type === 'credit' ? '+' : '-' }}
+            {{ transaction.amountCents / 100 | currency:'USD' }}
+            </strong>
+
+          </article>
+
+        } @empty {
+
+          <p>No transactions available</p>
+
+        }
+
+      </div>
+
+    </section>
+
+    <footer class="demo-notice">
+      BlueBank · Demo baking platform. No real funds
+    </footer>
+
+  </main>
+
+</ion-content>

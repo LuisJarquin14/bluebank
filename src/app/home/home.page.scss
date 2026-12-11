@@ -25,3 +25,40 @@
 #container a {
   text-decoration: none;
 }
+
+.balance-card {
+  background: linear-gradient(
+    135deg,
+    #123a80,
+    #2563eb
+  );
+
+  color: white;
+  padding: 24px;
+  border-radius: 20px;
+  margin: 24px 0;
+
+  p {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 12px 0;
+  }
+
+  span {
+    font-size: 13px;
+    opacity: 0.8;
+  }
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+}

@@ -1,13 +1,19 @@
-import type { Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./features/dashboard/dashboard.page')
+        .then(module => module.DashboardPage)
   },
   {
     path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
+    redirectTo: 'dashboard',
+    pathMatch: 'full'
   },
+  {
+    path: '**',
+    redirectTo: 'dashboard'
+  }
 ];

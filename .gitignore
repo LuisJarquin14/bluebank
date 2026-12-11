@@ -74,3 +74,42 @@ Thumbs.db
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+www/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+*.local
+src/environments/environment.local.ts
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# Android secrets
+android/local.properties
+android/key.properties
+
+# Supabase local files
+supabase/.temp/
+supabase/.branches/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
