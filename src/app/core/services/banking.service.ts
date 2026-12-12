@@ -1,16 +1,11 @@
-import { Injectable, computed, signal } from '@angular/core'
+import { Injectable, computed, signal } from '@angular/core';
 
-import {
-  BankAccount,
-  Transaction
-} from '../../shared/models/banking.model';
+import type { BankAccount, Transaction } from '../../shared/models/banking.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BankingService {
-
-
   private readonly accountsState = signal<BankAccount[]>([
     {
       id: 'acc-001',
@@ -18,7 +13,7 @@ export class BankingService {
       accountNumber: '3024',
       type: 'savings',
       balanceCents: 625000,
-      currency: 'USD'
+      currency: 'USD',
     },
     {
       id: 'acc-002',
@@ -26,8 +21,8 @@ export class BankingService {
       accountNumber: '8091',
       type: 'checking',
       balanceCents: 220000,
-      currency: 'USD'
-    }
+      currency: 'USD',
+    },
   ]);
 
   private readonly transactionsState = signal<Transaction[]>([
@@ -39,7 +34,7 @@ export class BankingService {
       type: 'credit',
       category: 'Income',
       createdAt: '2026-12-11T09:00:00-05:00',
-      status: 'completed'
+      status: 'completed',
     },
     {
       id: 'txn-002',
@@ -49,7 +44,7 @@ export class BankingService {
       type: 'debit',
       category: 'Shopping',
       createdAt: '2026-12-10T14:00:00-05:00',
-      status: 'completed'
+      status: 'completed',
     },
     {
       id: 'txn-003',
@@ -59,8 +54,8 @@ export class BankingService {
       type: 'debit',
       category: 'Services',
       createdAt: '2026-12-09T10:00:00-05:00',
-      status: 'completed'
-    }
+      status: 'completed',
+    },
   ]);
 
   readonly accounts = this.accountsState.asReadonly();
@@ -68,9 +63,6 @@ export class BankingService {
   readonly transactions = this.transactionsState.asReadonly();
 
   readonly totalBalanceCents = computed(() =>
-    this.accounts().reduce(
-      (total, account) => total + account.balanceCents,
-      0
-    )
+    this.accounts().reduce((total, account) => total + account.balanceCents, 0),
   );
 }

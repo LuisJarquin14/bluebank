@@ -1,146 +1,171 @@
-ion-toolbar {
-  --background: #ffffff;
-  --color: #123a80;
-
-  ion-title {
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  }
-}
-
 ion-content {
-  --background: #f4f7fb;
+  --background: var(--bb-background);
 }
 
 .dashboard {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 32px;
-  color: #0f172a;
+  color: var(--bb-text);
 }
 
 .welcome {
-  margin-bottom: 28px;
+  margin-bottom: var(--bb-space-5);
+}
 
-  .eyebrow {
-    color: #2563eb;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-  }
-
-  h1 {
-    font-size: 32px;
-    font-weight: 750;
-    letter-spacing: -1px;
-    margin: 8px 0;
-  }
-
-  p {
-    color: #64748b;
-  }
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--bb-primary-dark);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
 }
 
 .balance-card {
   position: relative;
   overflow: hidden;
+  padding: var(--bb-space-6);
+  border-radius: var(--bb-radius-xl);
   background: linear-gradient(
     125deg,
-    #102d65,
-    #2563eb
+    var(--bb-navy),
+    var(--bb-primary)
   );
-  color: #ffffff;
-  border-radius: 24px;
-  padding: 32px;
-  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.18);
+  color: white;
+  box-shadow: var(--bb-shadow-md);
 
-  h2 {
-    font-size: clamp(32px, 5vw, 48px);
-    font-weight: 750;
-    letter-spacing: -1px;
-    margin: 24px 0;
+  &::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -100px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 45px solid rgba(255, 255, 255, 0.05);
+    pointer-events: none;
   }
 }
 
 .balance-header {
+  position: relative;
+  z-index: 1;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   color: #dbeafe;
 }
 
 .visibility-button {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  border-radius: 10px;
-  padding: 10px 16px;
-  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--bb-radius-md);
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+
+  ion-icon {
+    font-size: 22px;
+  }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  &:focus-visible {
+    outline-color: white;
   }
 }
 
+.balance-value {
+  position: relative;
+  z-index: 1;
+  margin: 20px 0;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
 .balance-footer {
-  font-size: 14px;
+  font-size: 13px;
   color: #dbeafe;
 }
 
 .accounts-section,
 .transactions-section {
-  margin-top: 36px;
+  margin-top: var(--bb-space-6);
+}
 
-  h2 {
-    font-size: 21px;
-    font-weight: 700;
-    margin-bottom: 18px;
-  }
+.section-title {
+  margin: 0 0 var(--bb-space-4);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
 }
 
 .accounts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--bb-space-4);
 }
 
 .account-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-
-  p,
-  span {
-    color: #64748b;
-    font-size: 14px;
-    margin: 0;
-  }
+  gap: 14px;
+  min-width: 0;
+  padding: var(--bb-space-5);
 
   strong {
     font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 }
 
+.account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  p {
+    margin: 0;
+    color: var(--bb-text-secondary);
+    font-size: 14px;
+  }
+}
+
+.account-type {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--bb-primary-light);
+  color: var(--bb-primary-dark);
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.account-number {
+  color: var(--bb-text-secondary);
+  font-size: 13px;
+}
+
 .transactions-list {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  padding: 0 20px;
+  padding-inline: 20px;
 }
 
 .transaction {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 20px 0;
+  padding: 18px 0;
 
   &:not(:last-child) {
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--bb-border);
   }
 }
 
@@ -150,14 +175,17 @@ ion-content {
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  border-radius: 14px;
-  background: #eff6ff;
-  color: #2563eb;
-  font-size: 22px;
+  border-radius: var(--bb-radius-md);
+  background: var(--bb-primary-light);
+  color: var(--bb-primary);
+
+  ion-icon {
+    font-size: 22px;
+  }
 
   &.credit {
-    background: #dcfce7;
-    color: #15803d;
+    background: var(--bb-success-light);
+    color: var(--bb-success);
   }
 }
 
@@ -166,10 +194,14 @@ ion-content {
   flex: 1;
   min-width: 0;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+
+  strong {
+    overflow-wrap: anywhere;
+  }
 
   span {
-    color: #64748b;
+    color: var(--bb-text-secondary);
     font-size: 12px;
   }
 }
@@ -177,31 +209,27 @@ ion-content {
 .transaction-amount {
   white-space: nowrap;
   font-size: 15px;
+  font-variant-numeric: tabular-nums;
 
   &.positive {
-    color: #15803d;
+    color: var(--bb-success);
   }
+}
+
+.empty-state,
+.demo-notice {
+  color: var(--bb-text-secondary);
+  text-align: center;
+  font-size: 12px;
 }
 
 .demo-notice {
-  margin-top: 32px;
-  color: #64748b;
-  font-size: 12px;
-  text-align: center;
+  margin-top: var(--bb-space-6);
 }
 
-@media (max-width: 600px) {
-  .dashboard {
-    padding: 20px 16px;
-  }
-
-  .welcome h1 {
-    font-size: 25px;
-  }
-
+@media (max-width: 767px) {
   .balance-card {
-    padding: 24px;
-    border-radius: 20px;
+    padding: var(--bb-space-5);
   }
 
   .accounts-grid {
@@ -212,8 +240,17 @@ ion-content {
     padding: 20px;
   }
 
+  .transactions-list {
+    padding-inline: 14px;
+  }
+
   .transaction {
     gap: 10px;
+  }
+
+  .transaction-icon {
+    width: 36px;
+    height: 36px;
   }
 
   .transaction-info strong {
