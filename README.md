@@ -33,8 +33,8 @@ The project explores modern financial application architecture, reactive state m
 - [x] Reactive banking service
 - [x] Responsive dashboard
 - [x] Angular routing
-- [ ] Desktop and mobile navigation
-- [ ] Design system
+- [x] Desktop and mobile navigation
+- [x] Design system
 - [ ] User authentication
 - [ ] Supabase database integration
 - [ ] Row Level Security
