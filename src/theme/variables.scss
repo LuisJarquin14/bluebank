@@ -1,2 +1,66 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  // Brand colors
+  --bb-navy: #11294c;
+  --bb-primary: #2563eb;
+  --bb-primary-dark: #1d4ed8;
+  --bb-primary-light: #eff6ff;
+
+  // Surfaces
+  --bb-background: #f4f7fb;
+  --bb-surface: #ffffff;
+  --bb-border: #e2e8f0;
+
+  // Typography
+  --bb-text: #0f172a;
+  --bb-text-secondary: #64748b;
+  --bb-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  // Semantic colors
+  --bb-success: #15803d;
+  --bb-success-light: #dcfce7;
+  --bb-danger: #dc2626;
+  --bb-warning: #b45309;
+
+  // Spacing
+  --bb-space-1: 4px;
+  --bb-space-2: 8px;
+  --bb-space-3: 12px;
+  --bb-space-4: 16px;
+  --bb-space-5: 24px;
+  --bb-space-6: 32px;
+  --bb-space-7: 48px;
+
+  // Border radius
+  --bb-radius-sm: 8px;
+  --bb-radius-md: 12px;
+  --bb-radius-lg: 18px;
+  --bb-radius-xl: 24px;
+
+  // Shadows
+  --bb-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --bb-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  // Layout
+  --bb-sidebar-width: 248px;
+  --bb-header-height: 72px;
+  --bb-mobile-nav-height: 68px;
+  --bb-content-width: 1200px;
+
+  // Ionic theme integration
+  --ion-font-family: var(--bb-font-family);
+
+  --ion-background-color: var(--bb-background);
+  --ion-background-color-rgb: 244, 247, 251;
+
+  --ion-text-color: var(--bb-text);
+  --ion-text-color-rgb: 15, 23, 42;
+
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #2157cf;
+  --ion-color-primary-tint: #3b73ed;
+
+  color-scheme: light;
+}

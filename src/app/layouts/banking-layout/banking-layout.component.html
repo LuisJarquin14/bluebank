@@ -1,0 +1,60 @@
+<div class="banking-shell">
+  <a class="desktop-brand" routerLink="/dashboard" aria-label="BlueBank home">
+    <div class="brand-symbol">
+      <ion-icon [icon]="brandIcon" aria-hidden="true"></ion-icon>
+    </div>
+
+    <div class="brand-copy">
+      <strong>BlueBank</strong>
+      <span>Digital banking</span>
+    </div>
+  </a>
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <span class="desktop-title"> Personal banking </span>
+
+      <span class="mobile-title"> BlueBank </span>
+    </div>
+
+    <span class="environment-label"> Demo </span>
+  </header>
+
+  <nav class="navigation" aria-label="Main navigation">
+    <p class="navigation-heading">BANKING</p>
+
+    @for (item of navigation; track item.path) {
+      <a
+        class="navigation-link"
+        [class.desktop-only]="item.desktopOnly"
+        [class.mobile-only]="item.mobileOnly"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{
+          exact: item.exact !== false,
+        }"
+        ariaCurrentWhenActive="page"
+      >
+        <ion-icon [icon]="item.icon" aria-hidden="true"></ion-icon>
+
+        <span class="desktop-label">
+          {{ item.label }}
+        </span>
+
+        <span class="mobile-label">
+          {{ item.mobileLabel ?? item.label }}
+        </span>
+      </a>
+    }
+
+    <div class="navigation-footer">
+      <span class="environment-dot"></span>
+
+      <span>Demo environment</span>
+    </div>
+  </nav>
+
+  <section class="page-region">
+    <ion-router-outlet></ion-router-outlet>
+  </section>
+</div>

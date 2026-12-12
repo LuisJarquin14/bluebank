@@ -12,7 +12,7 @@ export interface Transaction {
   accountId: string;
   description: string;
   amountCents: number;
-  type: 'credit'| 'debit';
+  type: 'credit' | 'debit';
   category: string;
   createdAt: string;
   status: 'completed' | 'pending' | 'failed';
