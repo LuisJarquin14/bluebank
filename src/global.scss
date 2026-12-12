@@ -34,4 +34,74 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+/* BlueBank global styles */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--bb-font-family);
+  background: var(--bb-background);
+  color: var(--bb-text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bb-primary);
+  outline-offset: 3px;
+}
+
+.bb-page {
+  width: 100%;
+  max-width: var(--bb-content-width);
+  margin-inline: auto;
+  padding: var(--bb-space-6);
+}
+
+.bb-surface {
+  background: var(--bb-surface);
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: var(--bb-shadow-sm);
+}
+
+.bb-page-title {
+  margin: 0 0 var(--bb-space-2);
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  color: var(--bb-text);
+}
+
+.bb-page-description {
+  margin: 0;
+  color: var(--bb-text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .bb-page {
+    padding: var(--bb-space-5) var(--bb-space-4);
+  }
+}

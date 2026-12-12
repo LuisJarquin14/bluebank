@@ -37,5 +37,11 @@ jobs:
       - name: TypeScript validation
         run: npx tsc --noEmit -p tsconfig.app.json
 
+      - name: Code quality validation
+        run: npm run lint
+
+      - name: Unit testing
+        run: npm run test:unit
+
       - name: Build application
         run: npx ng run app:build
