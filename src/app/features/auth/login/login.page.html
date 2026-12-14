@@ -1,0 +1,105 @@
+<ion-content>
+  <main class="login-container">
+    <section class="login-card" aria-labelledby="login-title">
+      <header class="login-header">
+        <p class="eyebrow">PERSONAL BANKING</p>
+
+        <h1 id="login-title">Welcome back</h1>
+
+        <p>Sign in to your BlueBank account.</p>
+      </header>
+
+      @if (auth.status() === 'unconfigured') {
+      <div class="message message-warning" role="status">
+        Backend not configured. Follow the local setup instructions to connect BlueBank to Supabase.
+      </div>
+      } @else if (auth.status() === 'error') {
+      <div class="message message-error" role="alert">Authentication is unavailable. Please reload and try again.</div>
+      } @else if (auth.isInitializing()) {
+      <div class="message message-warning" role="status">Checking your session. Reload the page if this persists.</div>
+      } @if (errorMessage()) {
+      <div class="message message-error" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="login-form" novalidate>
+        <div class="form-field">
+          <label for="email">Email address</label>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="name@example.com"
+            autocomplete="username"
+            inputmode="email"
+            autocapitalize="none"
+            spellcheck="false"
+            [attr.aria-invalid]="
+              form.controls.email.touched && form.controls.email.invalid
+            "
+            aria-describedby="email-error"
+            required
+          />
+
+          <div id="email-error">
+            @if ( form.controls.email.touched && form.controls.email.invalid ) {
+            <p class="field-error">Enter a valid email address.</p>
+            }
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+
+          <div class="password-field">
+            <input
+              id="password"
+              [type]="isPasswordVisible() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [attr.aria-invalid]="
+                form.controls.password.touched &&
+                form.controls.password.invalid
+              "
+              aria-describedby="password-error"
+              required
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show password"
+              [attr.aria-pressed]="isPasswordVisible()"
+              (click)="togglePasswordVisibility()"
+            >
+              <ion-icon [icon]="isPasswordVisible() ? eyeOffIcon : eyeIcon" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
+
+          <div id="password-error">
+            @if ( form.controls.password.touched && form.controls.password.invalid ) {
+            <p class="field-error">Enter your password.</p>
+            }
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="
+            isSubmitting() ||
+            auth.status() !== 'anonymous'
+          "
+          [attr.aria-busy]="isSubmitting()"
+        >
+          {{ isSubmitting() ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+
+      <footer class="login-footer">
+        BlueBank is an educational banking platform. No real funds or financial services.
+      </footer>
+    </section>
+  </main>
+</ion-content>

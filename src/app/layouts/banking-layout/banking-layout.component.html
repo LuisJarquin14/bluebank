@@ -17,7 +17,30 @@
       <span class="mobile-title"> BlueBank </span>
     </div>
 
-    <span class="environment-label"> Demo </span>
+    <div class="topbar-actions">
+      <span class="environment-label">Demo</span>
+
+      <button
+        type="button"
+        class="logout-button"
+        aria-label="Sign out"
+        title="Sign out"
+        [disabled]="isSigningOut()"
+        (click)="logout()"
+      >
+        <ion-icon [icon]="logoutIcon" aria-hidden="true"></ion-icon>
+
+        <span>
+          {{ isSigningOut() ? 'Signing out...' : 'Sign out' }}
+        </span>
+      </button>
+
+      @if (logoutError()) {
+        <span class="logout-error" role="alert">
+          {{ logoutError() }}
+        </span>
+      }
+    </div>
   </header>
 
   <nav class="navigation" aria-label="Main navigation">

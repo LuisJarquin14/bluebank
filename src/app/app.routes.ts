@@ -1,5 +1,7 @@
 import type { Route, Routes } from '@angular/router';
 
+import { authGuard, guestGuard } from './core/guards/auth.guard';
+
 function previewRoute(path: string, heading: string, description: string, showMenu = false): Route {
   return {
     path,
@@ -16,7 +18,29 @@ function previewRoute(path: string, heading: string, description: string, showMe
 
 export const routes: Routes = [
   {
+    path: 'auth',
+    loadComponent: () =>
+      import('./layouts/auth-layout/auth-layout.component').then((module) => module.AuthLayoutComponent),
+
+    children: [
+      {
+        path: 'login',
+        title: 'Sign in | BlueBank',
+        canActivate: [guestGuard],
+        loadComponent: () => import('./features/auth/login/login.page').then((module) => module.LoginPage),
+      },
+      {
+        path: '',
+        redirectTo: 'login',
+        pathMatch: 'full',
+      },
+    ],
+  },
+
+  {
     path: '',
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     loadComponent: () =>
       import('./layouts/banking-layout/banking-layout.component').then((module) => module.BankingLayoutComponent),
 
