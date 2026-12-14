@@ -67,6 +67,14 @@
             },
             "ci": {
               "progress": false
+            },
+            "local": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.local.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -82,6 +90,9 @@
             },
             "ci": {
               "progress": false
+            },
+            "local": {
+              "buildTarget": "app:build:development,local"
             }
           },
           "defaultConfiguration": "development"
